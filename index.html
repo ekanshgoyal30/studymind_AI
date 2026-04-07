@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="StudyMind AI — AI-powered study notes generator, smart study planner, Pomodoro timer, exam analyzer, and study group matcher." />
+    <title>StudyMind AI — Smart Study Planner</title>
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/navbar.css" />
+    <link rel="stylesheet" href="css/animations.css" />
+    <style>
+        /* ── Hero Section ── */
+        .hero {
+            min-height: calc(100vh - 68px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-content {
+            max-width: 720px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 18px;
+            border-radius: 50px;
+            background: rgba(0, 245, 212, 0.08);
+            border: 1px solid rgba(0, 245, 212, 0.18);
+            color: var(--accent-teal);
+            font-size: 0.82rem;
+            font-weight: 600;
+            margin-bottom: 24px;
+            animation: fadeUp 0.7s ease-out both;
+        }
+
+        .hero h1 {
+            font-size: 3.8rem;
+            letter-spacing: -0.03em;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            animation: fadeUp 0.7s 0.15s ease-out both;
+        }
+
+        .hero h1 .gradient-text {
+            background: linear-gradient(135deg, var(--accent-teal), var(--accent-violet));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-bottom: 36px;
+            animation: fadeUp 0.7s 0.3s ease-out both;
+        }
+
+        .hero-ctas {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeUp 0.7s 0.45s ease-out both;
+        }
+
+        /* ── Feature Cards Grid ── */
+        .features {
+            padding: 80px 0 100px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+
+        .feature-card {
+            text-align: center;
+            padding: 36px 24px;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .feature-icon {
+            font-size: 2.8rem;
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .feature-card h3 {
+            font-family: var(--font-heading);
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .feature-card p {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        .feature-card .feature-arrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 16px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--accent-teal);
+            opacity: 0;
+            transform: translateX(-8px);
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover .feature-arrow {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        @media (max-width: 900px) {
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero h1 {
+                font-size: 2.6rem;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="bg-orbs">
+        <div class="orb orb--violet"></div>
+        <div class="orb orb--teal"></div>
+        <div class="orb orb--blue"></div>
+    </div>
+    <div class="grain-overlay"></div>
+
+    <!-- ── Navbar ── -->
+    <nav class="navbar" id="navbar">
+        <a href="index.html" class="nav-logo">StudyMind <span class="star">✦</span> AI</a>
+        <div class="nav-links">
+            <a href="pomodoro.html" class="nav-link"><span class="nav-emoji">⏱</span><span
+                    class="nav-text">Pomodoro</span></a>
+            <a href="notes.html" class="nav-link"><span class="nav-emoji">🧠</span><span class="nav-text">Smart
+                    Notes</span></a>
+            <a href="exam.html" class="nav-link"><span class="nav-emoji">📊</span><span class="nav-text">Exam
+                    Analyzer</span></a>
+            <a href="groups.html" class="nav-link"><span class="nav-emoji">👥</span><span class="nav-text">Study
+                    Groups</span></a>
+        </div>
+        <div class="ai-badge">
+            <span class="pulse-dot"></span>
+            <span class="badge-text">AI Ready</span>
+        </div>
+    </nav>
+
+    <!-- ── Hero ── -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">✦ AI-Powered Study Platform</div>
+            <h1>Study Smarter with <span class="gradient-text">StudyMind AI</span></h1>
+            <p>Generate smart notes, ace your exams with AI-powered analysis, stay focused with Pomodoro, and find your
+                perfect study group — all in one place.</p>
+            <div class="hero-ctas">
+                <a href="notes.html" class="btn-primary">🧠 Generate Notes</a>
+                <a href="pomodoro.html" class="btn-outline">⏱ Start Studying</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── Features Grid ── -->
+    <section class="features">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2 class="section-title">Everything You Need to Excel</h2>
+                <p class="section-subtitle">Four powerful tools designed to supercharge your study workflow</p>
+            </div>
+            <div class="features-grid">
+                <a href="pomodoro.html" class="glass-card feature-card reveal reveal-delay-1">
+                    <span class="feature-icon">⏱</span>
+                    <h3>Pomodoro Timer</h3>
+                    <p>Stay focused with timed sessions, track streaks, and visualize your study goals</p>
+                    <span class="feature-arrow">Open →</span>
+                </a>
+                <a href="notes.html" class="glass-card feature-card reveal reveal-delay-2">
+                    <span class="feature-icon">🧠</span>
+                    <h3>Smart Notes</h3>
+                    <p>Upload PDFs and let AI generate summaries, flashcards, quizzes, and key formulas</p>
+                    <span class="feature-arrow">Open →</span>
+                </a>
+                <a href="exam.html" class="glass-card feature-card reveal reveal-delay-3">
+                    <span class="feature-icon">📊</span>
+                    <h3>Exam Analyzer</h3>
+                    <p>Analyze past papers, predict scores, and discover likely exam topics with AI</p>
+                    <span class="feature-arrow">Open →</span>
+                </a>
+                <a href="groups.html" class="glass-card feature-card reveal reveal-delay-4">
+                    <span class="feature-icon">👥</span>
+                    <h3>Study Groups</h3>
+                    <p>Find compatible study partners matched by AI based on your learning style</p>
+                    <span class="feature-arrow">Open →</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Scroll reveal
+        const revealEls = document.querySelectorAll('.reveal');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+        revealEls.forEach(el => observer.observe(el));
+        // Navbar scroll
+        window.addEventListener('scroll', () => {
+            document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 10);
+        });
+    </script>
+</body>
+
+</html>

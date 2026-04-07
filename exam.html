@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Exam Analyzer — StudyMind AI</title>
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/navbar.css" />
+    <link rel="stylesheet" href="css/exam.css" />
+    <link rel="stylesheet" href="css/animations.css" />
+</head>
+
+<body>
+
+    <div class="bg-orbs">
+        <div class="orb orb--violet"></div>
+        <div class="orb orb--teal"></div>
+        <div class="orb orb--blue"></div>
+    </div>
+    <div class="grain-overlay"></div>
+
+    <!-- ── Navbar ── -->
+    <nav class="navbar" id="navbar">
+        <a href="index.html" class="nav-logo">StudyMind <span class="star">✦</span> AI</a>
+        <div class="nav-links">
+            <a href="pomodoro.html" class="nav-link"><span class="nav-emoji">⏱</span><span
+                    class="nav-text">Pomodoro</span></a>
+            <a href="notes.html" class="nav-link"><span class="nav-emoji">🧠</span><span class="nav-text">Smart
+                    Notes</span></a>
+            <a href="exam.html" class="nav-link active"><span class="nav-emoji">📊</span><span class="nav-text">Exam
+                    Analyzer</span></a>
+            <a href="groups.html" class="nav-link"><span class="nav-emoji">👥</span><span class="nav-text">Study
+                    Groups</span></a>
+        </div>
+        <div class="ai-badge">
+            <span class="pulse-dot"></span>
+            <span class="badge-text">AI Ready</span>
+        </div>
+    </nav>
+
+    <!-- ── Exam Analyzer Section ── -->
+    <section id="exam">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-icon">📊</span>
+                <h2 class="section-title">Exam Analyzer</h2>
+                <p class="section-subtitle">AI-powered past paper analysis, score prediction, and topic forecasting</p>
+            </div>
+
+            <!-- Row 1: 3-column -->
+            <div class="exam-row-3">
+                <div class="glass-card reveal reveal-delay-1">
+                    <div class="card-header">
+                        <h3>📄 Upload Past Papers</h3>
+                    </div>
+                    <div class="mini-upload" id="examUploadZone">
+                        <span>📎 Drop papers here or click</span>
+                        <input type="file" id="examFileInput" style="display:none;" />
+                    </div>
+                    <div class="paper-list" id="paperList">
+                        <div class="paper-item">
+                            <span class="paper-icon">📄</span>
+                            <span class="paper-name">ML_Final_2024.pdf</span>
+                            <span class="badge badge--teal">Analyzed</span>
+                        </div>
+                        <div class="paper-item">
+                            <span class="paper-icon">📄</span>
+                            <span class="paper-name">ML_Mid_2024.pdf</span>
+                            <span class="badge badge--teal">Analyzed</span>
+                        </div>
+                        <div class="paper-item">
+                            <span class="paper-icon">📄</span>
+                            <span class="paper-name">ML_Final_2023.pdf</span>
+                            <span class="badge badge--amber">New</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card reveal reveal-delay-2">
+                    <div class="card-header">
+                        <h3>🎯 Predicted Score Range</h3>
+                    </div>
+                    <div class="score-ring-wrapper" style="position:relative;">
+                        <svg class="score-svg" viewBox="0 0 160 160">
+                            <circle class="score-track" cx="80" cy="80" r="70" />
+                            <circle class="score-progress" cx="80" cy="80" r="70" />
+                        </svg>
+                        <div class="score-center">
+                            <div class="score-value">75–82</div>
+                            <div class="score-pct">%</div>
+                        </div>
+                    </div>
+                    <p class="score-note">Based on current preparation level</p>
+                </div>
+
+                <div class="glass-card reveal reveal-delay-3">
+                    <div class="card-header">
+                        <h3>📈 Difficulty Distribution</h3>
+                    </div>
+                    <div class="difficulty-bars">
+                        <div class="diff-bar-row">
+                            <div class="diff-bar-label"><span>Easy</span><span class="text-green">30%</span></div>
+                            <div class="diff-bar-track">
+                                <div class="diff-bar-fill diff-bar-fill--green" data-width="30">Easy</div>
+                            </div>
+                        </div>
+                        <div class="diff-bar-row">
+                            <div class="diff-bar-label"><span>Medium</span><span class="text-amber">50%</span></div>
+                            <div class="diff-bar-track">
+                                <div class="diff-bar-fill diff-bar-fill--amber" data-width="50">Medium</div>
+                            </div>
+                        </div>
+                        <div class="diff-bar-row">
+                            <div class="diff-bar-label"><span>Hard</span><span class="text-red">20%</span></div>
+                            <div class="diff-bar-track">
+                                <div class="diff-bar-fill diff-bar-fill--red" data-width="20">Hard</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Row 2: 2-column -->
+            <div class="exam-row-2">
+                <div class="glass-card reveal reveal-delay-1">
+                    <div class="card-header">
+                        <h3>📊 Topic Frequency (Last 3 Years)</h3>
+                    </div>
+                    <div class="bar-chart" id="barChart">
+                        <div class="bar-col"><span class="bar-value">85%</span>
+                            <div class="bar" data-height="85" style="background:var(--accent-amber)"></div><span
+                                class="bar-label">Neural Nets</span>
+                        </div>
+                        <div class="bar-col"><span class="bar-value">72%</span>
+                            <div class="bar" data-height="72"></div><span class="bar-label">Regression</span>
+                        </div>
+                        <div class="bar-col"><span class="bar-value">68%</span>
+                            <div class="bar" data-height="68"></div><span class="bar-label">SVM</span>
+                        </div>
+                        <div class="bar-col"><span class="bar-value">60%</span>
+                            <div class="bar" data-height="60"></div><span class="bar-label">Decision Trees</span>
+                        </div>
+                        <div class="bar-col"><span class="bar-value">55%</span>
+                            <div class="bar bar--green" data-height="55"></div><span class="bar-label">Clustering</span>
+                        </div>
+                        <div class="bar-col"><span class="bar-value">48%</span>
+                            <div class="bar" data-height="48"></div><span class="bar-label">Bayes</span>
+                        </div>
+                        <div class="bar-col"><span class="bar-value">40%</span>
+                            <div class="bar" data-height="40"></div><span class="bar-label">PCA</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card reveal reveal-delay-2">
+                    <div class="card-header">
+                        <h3>📋 Question Types</h3>
+                    </div>
+                    <div class="qtype-list">
+                        <div class="qtype-row"><span class="qtype-dot"
+                                style="background:var(--accent-teal)"></span><span
+                                class="qtype-name">Derivation/Proof</span>
+                            <div class="qtype-bar-track">
+                                <div class="qtype-bar-fill" data-width="35" style="background:var(--accent-teal)"></div>
+                            </div><span class="qtype-pct">35%</span>
+                        </div>
+                        <div class="qtype-row"><span class="qtype-dot"
+                                style="background:var(--accent-violet)"></span><span class="qtype-name">Conceptual
+                                MCQ</span>
+                            <div class="qtype-bar-track">
+                                <div class="qtype-bar-fill" data-width="28" style="background:var(--accent-violet)">
+                                </div>
+                            </div><span class="qtype-pct">28%</span>
+                        </div>
+                        <div class="qtype-row"><span class="qtype-dot"
+                                style="background:var(--accent-amber)"></span><span class="qtype-name">Numerical</span>
+                            <div class="qtype-bar-track">
+                                <div class="qtype-bar-fill" data-width="22" style="background:var(--accent-amber)">
+                                </div>
+                            </div><span class="qtype-pct">22%</span>
+                        </div>
+                        <div class="qtype-row"><span class="qtype-dot"
+                                style="background:var(--accent-green)"></span><span class="qtype-name">Short
+                                Answer</span>
+                            <div class="qtype-bar-track">
+                                <div class="qtype-bar-fill" data-width="15" style="background:var(--accent-green)">
+                                </div>
+                            </div><span class="qtype-pct">15%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Row 3: Likely Topics -->
+            <div class="exam-row-full">
+                <div class="glass-card reveal">
+                    <div class="card-header">
+                        <h3>🎯 Likely Topics This Exam</h3>
+                        <span class="badge badge--teal">AI Predicted</span>
+                    </div>
+                    <div class="topics-grid">
+                        <div class="topic-card topic-card--hot">
+                            <div class="topic-tag">🔥 Hot</div>
+                            <div class="topic-name">Backpropagation</div>
+                            <div class="topic-confidence">92% confidence</div>
+                        </div>
+                        <div class="topic-card topic-card--hot">
+                            <div class="topic-tag">🔥 Hot</div>
+                            <div class="topic-name">CNN Architectures</div>
+                            <div class="topic-confidence">88% confidence</div>
+                        </div>
+                        <div class="topic-card topic-card--likely">
+                            <div class="topic-tag">⚡ Likely</div>
+                            <div class="topic-name">Gradient Descent Variants</div>
+                            <div class="topic-confidence">74% confidence</div>
+                        </div>
+                        <div class="topic-card topic-card--likely">
+                            <div class="topic-tag">⚡ Likely</div>
+                            <div class="topic-name">Regularization Methods</div>
+                            <div class="topic-confidence">71% confidence</div>
+                        </div>
+                        <div class="topic-card topic-card--possible">
+                            <div class="topic-tag">💡 Possible</div>
+                            <div class="topic-name">Transformer Models</div>
+                            <div class="topic-confidence">55% confidence</div>
+                        </div>
+                        <div class="topic-card topic-card--possible">
+                            <div class="topic-tag">💡 Possible</div>
+                            <div class="topic-name">GAN Architecture</div>
+                            <div class="topic-confidence">48% confidence</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Row 4: Teacher View -->
+            <div class="exam-row-full">
+                <div class="glass-card reveal">
+                    <div class="card-header">
+                        <h3>👨‍🏫 Teacher View — Class Performance Analytics</h3>
+                        <span class="badge badge--violet">Instructor Mode</span>
+                    </div>
+                    <div class="teacher-stats">
+                        <div class="teacher-stat">
+                            <div class="teacher-stat-value text-teal">72.4</div>
+                            <div class="teacher-stat-label">Class Avg Score</div>
+                        </div>
+                        <div class="teacher-stat">
+                            <div class="teacher-stat-value text-amber">18%</div>
+                            <div class="teacher-stat-label">At-Risk Students</div>
+                        </div>
+                        <div class="teacher-stat">
+                            <div class="teacher-stat-value text-green">12</div>
+                            <div class="teacher-stat-label">Top Performers</div>
+                        </div>
+                        <div class="teacher-stat">
+                            <div class="teacher-stat-value">5</div>
+                            <div class="teacher-stat-label">Weak Topics</div>
+                        </div>
+                    </div>
+                    <div class="weak-topics-section">
+                        <h4>Class-Wide Weak Topics</h4>
+                        <div class="weak-chips">
+                            <span class="weak-chip">Backpropagation Derivation</span>
+                            <span class="weak-chip">Kernel Methods in SVM</span>
+                            <span class="weak-chip">Bias-Variance Tradeoff</span>
+                            <span class="weak-chip">RNN Vanishing Gradients</span>
+                            <span class="weak-chip">Ensemble Methods</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="js/app.js"></script>
+    <script src="js/exam.js"></script>
+</body>
+
+</html>

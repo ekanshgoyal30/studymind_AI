@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Study Groups — StudyMind AI</title>
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/navbar.css" />
+    <link rel="stylesheet" href="css/groups.css" />
+    <link rel="stylesheet" href="css/animations.css" />
+</head>
+
+<body>
+
+    <div class="bg-orbs">
+        <div class="orb orb--violet"></div>
+        <div class="orb orb--teal"></div>
+        <div class="orb orb--blue"></div>
+    </div>
+    <div class="grain-overlay"></div>
+
+    <!-- ── Navbar ── -->
+    <nav class="navbar" id="navbar">
+        <a href="index.html" class="nav-logo">StudyMind <span class="star">✦</span> AI</a>
+        <div class="nav-links">
+            <a href="pomodoro.html" class="nav-link"><span class="nav-emoji">⏱</span><span
+                    class="nav-text">Pomodoro</span></a>
+            <a href="notes.html" class="nav-link"><span class="nav-emoji">🧠</span><span class="nav-text">Smart
+                    Notes</span></a>
+            <a href="exam.html" class="nav-link"><span class="nav-emoji">📊</span><span class="nav-text">Exam
+                    Analyzer</span></a>
+            <a href="groups.html" class="nav-link active"><span class="nav-emoji">👥</span><span class="nav-text">Study
+                    Groups</span></a>
+        </div>
+        <div class="ai-badge">
+            <span class="pulse-dot"></span>
+            <span class="badge-text">AI Ready</span>
+        </div>
+    </nav>
+
+    <!-- ── Study Groups Section ── -->
+    <section id="groups">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-icon">👥</span>
+                <h2 class="section-title">Study Groups</h2>
+                <p class="section-subtitle">Find your perfect study partners matched by AI compatibility analysis</p>
+            </div>
+
+            <div class="groups-grid">
+                <!-- Left: Profile Card -->
+                <div class="glass-card profile-card reveal reveal-delay-1">
+                    <div class="profile-avatar-wrapper">
+                        <svg class="profile-avatar-ring" viewBox="0 0 110 110">
+                            <circle class="profile-ring-track" cx="55" cy="55" r="50" />
+                            <circle class="profile-ring-fill" cx="55" cy="55" r="50" />
+                        </svg>
+                        <div class="profile-avatar">AR</div>
+                    </div>
+                    <div class="profile-name">Arjun Reddy</div>
+                    <div class="profile-branch">3rd Year • Computer Science</div>
+
+                    <div class="subject-rings">
+                        <div class="subject-ring">
+                            <svg viewBox="0 0 60 60">
+                                <circle class="subject-ring-track" cx="30" cy="30" r="24" />
+                                <circle class="subject-ring-fill subject-ring-fill--teal" cx="30" cy="30" r="24"
+                                    stroke-dasharray="150.8" stroke-dashoffset="37.7" />
+                            </svg>
+                            <div class="subject-pct">75%</div>
+                            <div class="subject-label">ML</div>
+                        </div>
+                        <div class="subject-ring">
+                            <svg viewBox="0 0 60 60">
+                                <circle class="subject-ring-track" cx="30" cy="30" r="24" />
+                                <circle class="subject-ring-fill subject-ring-fill--violet" cx="30" cy="30" r="24"
+                                    stroke-dasharray="150.8" stroke-dashoffset="60.3" />
+                            </svg>
+                            <div class="subject-pct">60%</div>
+                            <div class="subject-label">Math</div>
+                        </div>
+                        <div class="subject-ring">
+                            <svg viewBox="0 0 60 60">
+                                <circle class="subject-ring-track" cx="30" cy="30" r="24" />
+                                <circle class="subject-ring-fill subject-ring-fill--amber" cx="30" cy="30" r="24"
+                                    stroke-dasharray="150.8" stroke-dashoffset="22.62" />
+                            </svg>
+                            <div class="subject-pct">85%</div>
+                            <div class="subject-label">DSA</div>
+                        </div>
+                    </div>
+
+                    <div class="profile-badges">
+                        <span class="profile-badge">🔥 14-day streak</span>
+                        <span class="profile-badge">⚡ Night Owl</span>
+                        <span class="profile-badge">📚 Visual Learner</span>
+                    </div>
+                </div>
+
+                <!-- Center: Matched Students -->
+                <div class="matches-section reveal reveal-delay-2">
+                    <h3>Your Best Matches</h3>
+                    <div class="match-cards">
+                        <div class="match-card">
+                            <div class="match-avatar match-avatar--teal">SK</div>
+                            <div class="match-info">
+                                <div class="match-top-row">
+                                    <span class="match-name">Sneha Kumar</span>
+                                    <span class="match-compat">94%</span>
+                                </div>
+                                <div class="match-chips">
+                                    <span class="match-chip">Same courses</span>
+                                    <span class="match-chip">Night study</span>
+                                    <span class="match-chip">Visual learner</span>
+                                </div>
+                                <div class="match-note">Strong in ML theory, looking for coding partner</div>
+                            </div>
+                            <button class="btn-outline match-connect">Connect</button>
+                        </div>
+                        <div class="match-card">
+                            <div class="match-avatar match-avatar--violet">RP</div>
+                            <div class="match-info">
+                                <div class="match-top-row">
+                                    <span class="match-name">Rahul Patel</span>
+                                    <span class="match-compat">89%</span>
+                                </div>
+                                <div class="match-chips">
+                                    <span class="match-chip">DSA focused</span>
+                                    <span class="match-chip">Evening study</span>
+                                </div>
+                                <div class="match-note">Competitive programming background, great at explaining</div>
+                            </div>
+                            <button class="btn-outline match-connect">Connect</button>
+                        </div>
+                        <div class="match-card">
+                            <div class="match-avatar match-avatar--amber">MA</div>
+                            <div class="match-info">
+                                <div class="match-top-row">
+                                    <span class="match-name">Meera Agarwal</span>
+                                    <span class="match-compat">85%</span>
+                                </div>
+                                <div class="match-chips">
+                                    <span class="match-chip">Math focused</span>
+                                    <span class="match-chip">Morning study</span>
+                                    <span class="match-chip">Notes sharer</span>
+                                </div>
+                                <div class="match-note">Top scorer in Linear Algebra, loves group discussions</div>
+                            </div>
+                            <button class="btn-outline match-connect">Connect</button>
+                        </div>
+                    </div>
+                    <button class="cta-find-group">✦ Find My Study Group</button>
+                </div>
+
+                <!-- Right: Content Consumed -->
+                <div class="glass-card reveal reveal-delay-3">
+                    <div class="card-header">
+                        <h3>📂 Content Consumed</h3>
+                    </div>
+                    <div class="content-list">
+                        <div class="content-item">
+                            <span class="content-icon">📄</span>
+                            <div class="content-info">
+                                <div class="content-name">Neural_Networks_Ch5.pdf</div>
+                                <div class="content-time">2 hours ago</div>
+                            </div>
+                            <span class="badge badge--teal">Summarized</span>
+                        </div>
+                        <div class="content-item">
+                            <span class="content-icon">📄</span>
+                            <div class="content-info">
+                                <div class="content-name">Linear_Algebra_Notes.pdf</div>
+                                <div class="content-time">5 hours ago</div>
+                            </div>
+                            <span class="badge badge--violet">Flashcards</span>
+                        </div>
+                        <div class="content-item">
+                            <span class="content-icon">📄</span>
+                            <div class="content-info">
+                                <div class="content-name">DSA_Trees_Graphs.docx</div>
+                                <div class="content-time">1 day ago</div>
+                            </div>
+                            <span class="badge badge--amber">Quiz</span>
+                        </div>
+                        <div class="content-item">
+                            <span class="content-icon">📄</span>
+                            <div class="content-info">
+                                <div class="content-name">ML_PastPaper_2024.pdf</div>
+                                <div class="content-time">2 days ago</div>
+                            </div>
+                            <span class="badge badge--green">Analyzed</span>
+                        </div>
+                    </div>
+                    <div class="content-stats-row">
+                        <div class="content-stat">
+                            <div class="content-stat-value">24</div>
+                            <div class="content-stat-label">Files</div>
+                        </div>
+                        <div class="content-stat">
+                            <div class="content-stat-value">148</div>
+                            <div class="content-stat-label">Flashcards</div>
+                        </div>
+                        <div class="content-stat">
+                            <div class="content-stat-value">63</div>
+                            <div class="content-stat-label">Questions</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="js/app.js"></script>
+</body>
+
+</html>

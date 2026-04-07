@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pomodoro Timer — StudyMind AI</title>
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/navbar.css" />
+    <link rel="stylesheet" href="css/pomodoro.css" />
+    <link rel="stylesheet" href="css/animations.css" />
+</head>
+
+<body>
+
+    <div class="bg-orbs">
+        <div class="orb orb--violet"></div>
+        <div class="orb orb--teal"></div>
+        <div class="orb orb--blue"></div>
+    </div>
+    <div class="grain-overlay"></div>
+
+    <!-- ── Navbar ── -->
+    <nav class="navbar" id="navbar">
+        <a href="index.html" class="nav-logo">StudyMind <span class="star">✦</span> AI</a>
+        <div class="nav-links">
+            <a href="pomodoro.html" class="nav-link active"><span class="nav-emoji">⏱</span><span
+                    class="nav-text">Pomodoro</span></a>
+            <a href="notes.html" class="nav-link"><span class="nav-emoji">🧠</span><span class="nav-text">Smart
+                    Notes</span></a>
+            <a href="exam.html" class="nav-link"><span class="nav-emoji">📊</span><span class="nav-text">Exam
+                    Analyzer</span></a>
+            <a href="groups.html" class="nav-link"><span class="nav-emoji">👥</span><span class="nav-text">Study
+                    Groups</span></a>
+        </div>
+        <div class="ai-badge">
+            <span class="pulse-dot"></span>
+            <span class="badge-text">AI Ready</span>
+        </div>
+    </nav>
+
+    <!-- ── Pomodoro Section ── -->
+    <section id="pomodoro">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-icon">⏱</span>
+                <h2 class="section-title">Pomodoro Timer</h2>
+                <p class="section-subtitle">Stay focused, track sessions, and crush your study goals</p>
+            </div>
+
+            <div class="pomodoro-grid">
+                <!-- Left: Timer Card -->
+                <div class="glass-card reveal reveal-delay-1" id="timerCard">
+                    <div class="mode-tabs" id="modeTabs">
+                        <button class="mode-tab active" data-mode="focus" data-time="25">Focus</button>
+                        <button class="mode-tab" data-mode="short" data-time="5">Short Break</button>
+                        <button class="mode-tab" data-mode="long" data-time="15">Long Break</button>
+                    </div>
+
+                    <div class="timer-display-wrapper">
+                        <div class="timer-wrapper">
+                            <svg class="timer-svg" viewBox="0 0 200 200">
+                                <circle class="timer-track" cx="100" cy="100" r="88" />
+                                <circle class="timer-progress" id="timerProgress" cx="100" cy="100" r="88" />
+                            </svg>
+                        </div>
+                        <div class="timer-center">
+                            <div class="timer-time" id="timerDisplay">25:00</div>
+                            <div class="timer-mode-label" id="timerModeLabel">FOCUS</div>
+                        </div>
+                    </div>
+
+                    <div class="timer-controls">
+                        <button class="ctrl-btn" id="btnReset" title="Reset">↺</button>
+                        <button class="ctrl-btn ctrl-btn--play" id="btnPlay" title="Play/Pause">▶</button>
+                        <button class="ctrl-btn" id="btnSkip" title="Skip">⏭</button>
+                    </div>
+
+                    <div class="session-dots" id="sessionDots">
+                        <span class="session-dot active"></span>
+                        <span class="session-dot"></span>
+                        <span class="session-dot"></span>
+                        <span class="session-dot"></span>
+                    </div>
+                    <p class="session-label" id="sessionLabel">Session 1 of 4</p>
+                </div>
+
+                <!-- Right: Sidebar -->
+                <div class="pomodoro-sidebar">
+                    <div class="glass-card reveal reveal-delay-2">
+                        <div class="card-header">
+                            <h3>🎯 Today's Goal</h3>
+                        </div>
+                        <div class="goal-item">
+                            <div class="goal-item-header">
+                                <span class="goal-item-label">Machine Learning</span>
+                                <span class="goal-item-pct text-teal">72%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill progress-fill--teal" data-width="72"></div>
+                            </div>
+                        </div>
+                        <div class="goal-item">
+                            <div class="goal-item-header">
+                                <span class="goal-item-label">Linear Algebra</span>
+                                <span class="goal-item-pct text-amber">45%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill progress-fill--amber" data-width="45"></div>
+                            </div>
+                        </div>
+                        <div class="goal-item">
+                            <div class="goal-item-header">
+                                <span class="goal-item-label">Data Structures</span>
+                                <span class="goal-item-pct text-green">90%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill progress-fill--green" data-width="90"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="glass-card reveal reveal-delay-3">
+                        <div class="card-header">
+                            <h3>🔥 Study Streak</h3>
+                        </div>
+                        <div class="streak-number">14</div>
+                        <div class="streak-label">days</div>
+                        <div class="heatmap-grid">
+                            <span class="heatmap-cell l2"></span><span class="heatmap-cell l1"></span><span
+                                class="heatmap-cell l3"></span><span class="heatmap-cell l4"></span><span
+                                class="heatmap-cell l2"></span><span class="heatmap-cell l1"></span><span
+                                class="heatmap-cell"></span>
+                            <span class="heatmap-cell l1"></span><span class="heatmap-cell l3"></span><span
+                                class="heatmap-cell l2"></span><span class="heatmap-cell l4"></span><span
+                                class="heatmap-cell l1"></span><span class="heatmap-cell l3"></span><span
+                                class="heatmap-cell l2"></span>
+                            <span class="heatmap-cell l4"></span><span class="heatmap-cell l2"></span><span
+                                class="heatmap-cell l1"></span><span class="heatmap-cell l3"></span><span
+                                class="heatmap-cell l4"></span><span class="heatmap-cell l2"></span><span
+                                class="heatmap-cell l1"></span>
+                            <span class="heatmap-cell l1"></span><span class="heatmap-cell l4"></span><span
+                                class="heatmap-cell l3"></span><span class="heatmap-cell l2"></span><span
+                                class="heatmap-cell l1"></span><span class="heatmap-cell l4"></span><span
+                                class="heatmap-cell l3"></span>
+                            <span class="heatmap-cell l3"></span><span class="heatmap-cell l1"></span><span
+                                class="heatmap-cell l4"></span><span class="heatmap-cell l2"></span><span
+                                class="heatmap-cell l3"></span><span class="heatmap-cell l1"></span><span
+                                class="heatmap-cell l4"></span>
+                        </div>
+                    </div>
+
+                    <div class="glass-card reveal reveal-delay-4">
+                        <div class="stats-row">
+                            <div class="stat-item">
+                                <div class="stat-value">4.5h</div>
+                                <div class="stat-label">Today</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">23h</div>
+                                <div class="stat-label">This Week</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">12</div>
+                                <div class="stat-label">Sessions</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="js/app.js"></script>
+    <script src="js/pomodoro.js"></script>
+</body>
+
+</html>

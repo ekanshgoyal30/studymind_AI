@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart Notes — StudyMind AI</title>
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/navbar.css" />
+    <link rel="stylesheet" href="css/notes.css" />
+    <link rel="stylesheet" href="css/animations.css" />
+</head>
+
+<body>
+
+    <div class="bg-orbs">
+        <div class="orb orb--violet"></div>
+        <div class="orb orb--teal"></div>
+        <div class="orb orb--blue"></div>
+    </div>
+    <div class="grain-overlay"></div>
+
+    <!-- ── Navbar ── -->
+    <nav class="navbar" id="navbar">
+        <a href="index.html" class="nav-logo">StudyMind <span class="star">✦</span> AI</a>
+        <div class="nav-links">
+            <a href="pomodoro.html" class="nav-link"><span class="nav-emoji">⏱</span><span
+                    class="nav-text">Pomodoro</span></a>
+            <a href="notes.html" class="nav-link active"><span class="nav-emoji">🧠</span><span class="nav-text">Smart
+                    Notes</span></a>
+            <a href="exam.html" class="nav-link"><span class="nav-emoji">📊</span><span class="nav-text">Exam
+                    Analyzer</span></a>
+            <a href="groups.html" class="nav-link"><span class="nav-emoji">👥</span><span class="nav-text">Study
+                    Groups</span></a>
+        </div>
+        <div class="ai-badge">
+            <span class="pulse-dot"></span>
+            <span class="badge-text">AI Ready</span>
+        </div>
+    </nav>
+
+    <!-- ── Smart Notes Section ── -->
+    <section id="notes">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-icon">🧠</span>
+                <h2 class="section-title">Smart Notes Generator</h2>
+                <p class="section-subtitle">Upload your study materials and let AI create summaries, flashcards, and
+                    quizzes</p>
+            </div>
+
+            <!-- Upload Zone -->
+            <div class="upload-zone reveal" id="uploadZone">
+                <span class="upload-icon">⬆</span>
+                <h3 class="upload-title">Drop your PDF or transcript here</h3>
+                <p class="upload-subtitle">Supports PDF, DOCX, TXT, and image files</p>
+                <button class="btn-primary" id="browseBtn">📁 Browse Files</button>
+                <input type="file" id="fileInput" accept=".pdf,.docx,.txt,.png,.jpg" />
+                <div class="ai-thinking" id="aiThinking">
+                    <span class="spinner"></span>
+                    AI Thinking...
+                </div>
+            </div>
+
+            <!-- Notes Output Grid -->
+            <div class="notes-output" id="notesOutput">
+                <!-- AI Summary -->
+                <div class="glass-card reveal reveal-delay-1">
+                    <div class="card-header">
+                        <h3>📝 AI Summary</h3>
+                        <button class="copy-btn" id="copyBtn">📋 Copy</button>
+                    </div>
+                    <div class="summary-content" id="summaryContent">
+                        <div class="skeleton-lines" id="skeletonLines">
+                            <div class="skeleton-line"></div>
+                            <div class="skeleton-line"></div>
+                            <div class="skeleton-line"></div>
+                            <div class="skeleton-line"></div>
+                        </div>
+                        <div class="summary-list" id="summaryList" style="display:none;">
+                            <div class="summary-item"><span class="bullet">▸</span> Neural networks consist of
+                                interconnected layers — input, hidden, and output — that process data through weighted
+                                connections and activation functions.</div>
+                            <div class="summary-item"><span class="bullet">▸</span> Backpropagation uses gradient
+                                descent to minimize loss by updating weights layer-by-layer from output back to input.
+                            </div>
+                            <div class="summary-item"><span class="bullet">▸</span> Common activation functions include
+                                ReLU (max(0,x)), Sigmoid (logistic curve), and Softmax (multi-class probability).</div>
+                            <div class="summary-item"><span class="bullet">▸</span> Regularization techniques like
+                                Dropout and L2 prevent overfitting by constraining model complexity during training.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Flashcards -->
+                <div class="glass-card reveal reveal-delay-2">
+                    <div class="card-header">
+                        <h3>🃏 Flashcards</h3>
+                        <span class="badge badge--teal">6 cards</span>
+                    </div>
+                    <div class="flashcard-container">
+                        <div class="flip-card" id="flipCard">
+                            <div class="flip-card-inner" id="flipCardInner">
+                                <div class="flip-card-front" id="cardFront">What is the purpose of an activation
+                                    function in a neural network?</div>
+                                <div class="flip-card-back" id="cardBack">Activation functions introduce non-linearity,
+                                    allowing the network to learn complex patterns beyond simple linear relationships.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flashcard-nav">
+                        <button id="prevCard">←</button>
+                        <span class="flashcard-counter" id="flashcardCounter">1 / 6</span>
+                        <button id="nextCard">→</button>
+                    </div>
+                </div>
+
+                <!-- Quiz Questions -->
+                <div class="glass-card reveal reveal-delay-3">
+                    <div class="card-header">
+                        <h3>❓ Quiz Questions</h3>
+                        <span class="badge badge--violet">4 questions</span>
+                    </div>
+                    <div class="quiz-list" id="quizList">
+                        <div class="quiz-item">
+                            <div class="quiz-question" onclick="toggleQuiz(this)">
+                                <span>What is gradient descent?</span>
+                                <span class="quiz-arrow">▼</span>
+                            </div>
+                            <div class="quiz-answer">An optimization algorithm that iteratively adjusts model parameters
+                                by moving in the direction of steepest descent of the loss function to find the minimum
+                                error.</div>
+                        </div>
+                        <div class="quiz-item">
+                            <div class="quiz-question" onclick="toggleQuiz(this)">
+                                <span>Explain the vanishing gradient problem</span>
+                                <span class="quiz-arrow">▼</span>
+                            </div>
+                            <div class="quiz-answer">When gradients become extremely small during backpropagation
+                                through many layers, making it difficult for early layers to learn. This is common with
+                                sigmoid and tanh activations.</div>
+                        </div>
+                        <div class="quiz-item">
+                            <div class="quiz-question" onclick="toggleQuiz(this)">
+                                <span>What is dropout regularization?</span>
+                                <span class="quiz-arrow">▼</span>
+                            </div>
+                            <div class="quiz-answer">A technique where random neurons are temporarily removed during
+                                training with a set probability, forcing the network to learn redundant representations
+                                and preventing overfitting.</div>
+                        </div>
+                        <div class="quiz-item">
+                            <div class="quiz-question" onclick="toggleQuiz(this)">
+                                <span>Difference between CNN and RNN?</span>
+                                <span class="quiz-arrow">▼</span>
+                            </div>
+                            <div class="quiz-answer">CNNs use convolutional filters to extract spatial features (great
+                                for images), while RNNs process sequential data by maintaining hidden states across time
+                                steps (great for text/time series).</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Key Formulas -->
+            <div class="glass-card reveal" id="formulasCard" style="display:none;">
+                <div class="card-header">
+                    <h3>📐 Key Formulas</h3>
+                    <span class="badge badge--violet">6 formulas</span>
+                </div>
+                <div class="formulas-scroll">
+                    <div class="formula-chip">
+                        <div class="formula-code">σ(x) = 1/(1+e⁻ˣ)</div>
+                        <div class="formula-name">Sigmoid</div>
+                    </div>
+                    <div class="formula-chip">
+                        <div class="formula-code">ReLU = max(0, x)</div>
+                        <div class="formula-name">ReLU Activation</div>
+                    </div>
+                    <div class="formula-chip">
+                        <div class="formula-code">L = -Σ yᵢlog(ŷᵢ)</div>
+                        <div class="formula-name">Cross-Entropy Loss</div>
+                    </div>
+                    <div class="formula-chip">
+                        <div class="formula-code">w = w - α·∂L/∂w</div>
+                        <div class="formula-name">Weight Update</div>
+                    </div>
+                    <div class="formula-chip">
+                        <div class="formula-code">softmax(zᵢ) = eᶻⁱ/Σeᶻʲ</div>
+                        <div class="formula-name">Softmax</div>
+                    </div>
+                    <div class="formula-chip">
+                        <div class="formula-code">MSE = Σ(y-ŷ)²/n</div>
+                        <div class="formula-name">Mean Squared Error</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="js/app.js"></script>
+    <script src="js/notes.js"></script>
+</body>
+
+</html>
